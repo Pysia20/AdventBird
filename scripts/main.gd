@@ -1,5 +1,7 @@
 extends Node
 
+signal restart
+
 const icicles_scene = preload("res://scenes/icicles.tscn")
 
 const SPACING = 450.0
@@ -28,7 +30,7 @@ func _ready() -> void: #NEW
 func _process(delta: float) -> void:
 	borders.position.x = player.position.x
 
-	#hide the "press space" message as soon as santa takes off (NEW)
+	#hide the "press space" message as soon as santa takes off
 	if player.started and not game_over:
 		message_label.hide()
 
@@ -39,9 +41,17 @@ func _process(delta: float) -> void:
 	if icicle_list.size() > 0 and icicle_list[0].position.x < player.position.x - 1000.0:
 		icicle_list.pop_front().queue_free()
 
-	#press space to try again once we've crashed (NEW)
+	#press space to try again once we've crashed
 	if can_restart and Input.is_action_just_pressed("jump"):
-		get_tree().reload_current_scene()
+		restart.emit()
+		next_icicle_x = 900.0
+		for icicle in icicle_list:
+			icicle.queue_free()
+		icicle_list.clear()
+		score = 0 
+		score_label.text = str(score)
+		game_over = false 
+		can_restart = false 
 
 func spawn_icicles(x: float) -> void:
 	var icicles = icicles_scene.instantiate()

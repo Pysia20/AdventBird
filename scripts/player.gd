@@ -47,3 +47,11 @@ func _physics_process(delta: float) -> void:
 func die() -> void:
 	alive = false
 	died.emit()
+
+
+func _on_main_restart() -> void:
+	velocity.y = 0
+	velocity.x = 0
+	position.x = 0.0
+	position.y = 320.0
+	alive = true
