@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://b38rmm2ts0kr0" path="res://scenes/player.tscn" id="1_sugp2"]
 [ext_resource type="Texture2D" uid="uid://cga1a6cikltha" path="res://asstes/background.png" id="2_jyhfs"]
 [ext_resource type="Texture2D" uid="uid://beyea5hg44qmw" path="res://asstes/ice.png" id="2_sugp2"]
+[ext_resource type="Texture2D" uid="uid://hp5jh1eee8gg" path="res://asstes/snowflake.png" id="4_tbgi4"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_qlg0r"]
 texture = ExtResource("2_sugp2")
@@ -13,6 +14,15 @@ texture_region_size = Vector2i(64, 64)
 [sub_resource type="TileSet" id="TileSet_qlg0r"]
 tile_size = Vector2i(64, 64)
 sources/1 = SubResource("TileSetAtlasSource_qlg0r")
+
+[sub_resource type="Curve" id="Curve_o6xl0"]
+_limits = [-1.0, 1.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, -1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_tipki"]
+offsets = PackedFloat32Array(0, 0.103960395, 0.62623763, 1)
+colors = PackedColorArray(1, 1, 1, 0.078431375, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tbgi4"]
 size = Vector2(3000, 64)
@@ -32,6 +42,25 @@ texture = ExtResource("2_jyhfs")
 [node name="TileMapLayer" type="TileMapLayer" parent="Parallax2D" unique_id=917465884]
 tile_map_data = PackedByteArray("AAAAAAAAAQAAAAAAADABAAAAAQAAAAAAADACAAAAAQAAAAAAADADAAAAAQAAAAAAADAEAAAAAQAAAAAAADAFAAAAAQAAAAAAADAGAAAAAQAAAAAAADAHAAAAAQAAAAAAADAIAAAAAQAAAAAAADAJAAAAAQAAAAAAADAKAAAAAQAAAAAAADALAAAAAQAAAAAAADAMAAAAAQAAAAAAADANAAAAAQAAAAAAADAAAAkAAQAAAAAAAAABAAkAAQAAAAAAAAACAAkAAQAAAAAAAAADAAkAAQAAAAAAAAAEAAkAAQAAAAAAAAAFAAkAAQAAAAAAAAAGAAkAAQAAAAAAAAAHAAkAAQAAAAAAAAAIAAkAAQAAAAAAAAAJAAkAAQAAAAAAAAAKAAkAAQAAAAAAAAALAAkAAQAAAAAAAAAMAAkAAQAAAAAAAAANAAkAAQAAAAAAAAD8/wkAAQAAAAAAAAD9/wkAAQAAAAAAAAD+/wkAAQAAAAAAAAD//wkAAQAAAAAAAAD+/wAAAQAAAAAAADD//wAAAQAAAAAAADD8/wAAAQAAAAAAADD9/wAAAQAAAAAAADAOAAkAAQAAAAAAAAA=")
 tile_set = SubResource("TileSet_qlg0r")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="Parallax2D" unique_id=890499311]
+position = Vector2(0, 63)
+amount = 22
+texture = ExtResource("4_tbgi4")
+lifetime = 4.0
+emission_shape = 3
+emission_rect_extents = Vector2(1152, 1)
+direction = Vector2(0, 1)
+spread = 20.0
+gravity = Vector2(-10, 70)
+initial_velocity_min = 40.0
+initial_velocity_max = 50.0
+angle_min = -180.0
+angle_max = 180.0
+angle_curve = SubResource("Curve_o6xl0")
+scale_amount_min = 0.9
+scale_amount_max = 1.5
+color_ramp = SubResource("Gradient_tipki")
 
 [node name="Player" parent="." unique_id=1241595974 instance=ExtResource("1_sugp2")]
 position = Vector2(0, 320)
