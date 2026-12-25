@@ -25,8 +25,8 @@ repeat_size = Vector2(1152, 0)
 repeat_times = 3
 
 [node name="Sprite2D" type="Sprite2D" parent="Parallax2D" unique_id=420891599]
-position = Vector2(226, 293)
-scale = Vector2(1.5680273, 1.4877551)
+position = Vector2(288.16086, 345.12576)
+scale = Vector2(6.291729, 5.932914)
 texture = ExtResource("2_jyhfs")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="Parallax2D" unique_id=917465884]

@@ -4,13 +4,13 @@
 [ext_resource type="Texture2D" uid="uid://8cbce0fo3e5i" path="res://asstes/icicle.png" id="2_nj241"]
 
 [sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_qhqgy"]
-points = PackedVector2Array(30, -66, -32, -66, -1, 333)
+points = PackedVector2Array(30, -66, -32, -66, -1, 331)
 
 [sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_dqkch"]
-points = PackedVector2Array(-1, -199, 30, 200, -32, 200)
+points = PackedVector2Array(-1, -197, 30, 200, -32, 200)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6pmox"]
-size = Vector2(10, 200)
+size = Vector2(10, 218)
 
 [node name="Icicles" type="Node2D" unique_id=871399042]
 script = ExtResource("1_nj241")
