@@ -10,14 +10,16 @@ const GAP_Y_MAX = 435.0
 var next_icicle_x = 900.0
 var icicle_list = []
 
-var score = 0 #NEW
-var game_over = false #NEW
-var can_restart = false #NEW
+var score = 0 
+var highScore = 0
+var game_over = false 
+var can_restart = false 
 
 @onready var player = $Player
 @onready var borders = $Borders
-@onready var score_label = $UI/ScoreLabel #NEW
-@onready var message_label = $UI/MessageLabel #NEW
+@onready var score_label = $UI/ScoreLabel 
+@onready var message_label = $UI/MessageLabel 
+@onready var high_label = $UI/HighLabel
 
 func _ready() -> void: #NEW
 	player.died.connect(_on_player_died)
@@ -49,11 +51,14 @@ func spawn_icicles(x: float) -> void:
 	add_child(icicles)
 	icicle_list.append(icicles)
 
-func _on_scored() -> void: #NEW
+func _on_scored() -> void:
 	score += 1
 	score_label.text = str(score)
+	if score > highScore:
+		highScore = score
+		high_label.text = str(highScore)
 
-func _on_player_died() -> void: #NEW
+func _on_player_died() -> void:
 	game_over = true
 	message_label.text = "oh no, the reindeer are not impressed :(\npress space to try again"
 	message_label.show()
