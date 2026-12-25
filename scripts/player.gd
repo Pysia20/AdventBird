@@ -3,7 +3,7 @@ extends CharacterBody2D
 signal died
 #a signal that we can send to other nodes, or to this node- this lets the main scene know santa has crashed
 
-const SPEED = 250.0
+var SPEED = 250.0
 #how fast santa flies forwards. change me!!
 
 const GRAVITY = 1500.0
@@ -29,6 +29,8 @@ func _physics_process(delta: float) -> void:
 
 	if not started:
 		return
+		
+	SPEED = SPEED * 1.0002
 
 	velocity.x = SPEED
 	velocity.y += GRAVITY * delta
@@ -54,4 +56,5 @@ func _on_main_restart() -> void:
 	velocity.x = 0
 	position.x = 0.0
 	position.y = 320.0
+	SPEED = 250.0
 	alive = true

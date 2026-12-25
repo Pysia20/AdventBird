@@ -45,7 +45,7 @@ tile_set = SubResource("TileSet_qlg0r")
 
 [node name="CPUParticles2D" type="CPUParticles2D" parent="Parallax2D" unique_id=890499311]
 position = Vector2(0, 63)
-amount = 22
+amount = 24
 texture = ExtResource("4_tbgi4")
 lifetime = 4.0
 emission_shape = 3
@@ -59,7 +59,7 @@ angle_min = -180.0
 angle_max = 180.0
 angle_curve = SubResource("Curve_o6xl0")
 scale_amount_min = 0.9
-scale_amount_max = 1.5
+scale_amount_max = 1.75
 color_ramp = SubResource("Gradient_tipki")
 
 [node name="Player" parent="." unique_id=1241595974 instance=ExtResource("1_sugp2")]
@@ -93,8 +93,8 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_font_sizes/font_size = 32
-text = "press space to jump!"
+theme_override_font_sizes/font_size = 64
+text = "START"
 horizontal_alignment = 1
 vertical_alignment = 1
 
